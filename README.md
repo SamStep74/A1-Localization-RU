@@ -71,3 +71,25 @@ npm test
 Pure-function unit tests via the Node built-in runner (capped concurrency to stay light
 on constrained machines). No server, no database, no network. Identifier checksums are
 tested against **real registry numbers** (e.g. ИНН `7707083893`, ОГРН `1027700132195`).
+
+## Karpathy Eval Harness
+
+This repo exposes a narrow product-research contract for the VAT and e-invoice
+engines:
+
+```bash
+npm run karpathy:list
+npm run karpathy:program -- vat-einvoice-contract
+npm run karpathy:run -- vat-einvoice-contract --best 0
+node scripts/check-vat-einvoice-contract.mjs
+```
+
+The `vat-einvoice-contract` eval uses `failing_checks` as a minimize metric and
+keeps the editable surface limited to `src/vat.js` and `src/einvoice.js`. It
+protects 2026 VAT rates, back-dated 2025 behavior, fail-closed invoice validation,
+and kopeck-exact totals with focused read-only tests.
+
+The harness uses `@a1/ai` when installed, or a nearby `A1-AI-Core` checkout when
+present. In a clean clone it bootstraps the pinned public A1-AI-Core runner into
+the user cache; set `A1_AI_CORE_PATH` or `A1_AI_CORE_CACHE_DIR` to override that
+location for CI.
